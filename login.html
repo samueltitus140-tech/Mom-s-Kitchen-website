@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mom's Kitchen — Traditional Nigerian Dishes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fontawesome-free-6.7.2-web/css/all.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"><img src="images/IMG_6837.JPG" class="logo-img"></div>
+      <div>
+        <div style="font-weight:800">Mom's Kitchen</div>
+        <div style="font-size:12px;color:var(--muted)">Authentic Nigerian flavours</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="cta" id="orderNow">Order Online</button>
+      <button class="cta" id="reserveNow" 
+      style="background:transparent;color:var(--accent);border:2px solid var(--accent)">
+      Reserve
+    </button>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="main-title">
+    <div>
+      <span class="eyebrow">NOW SERVING</span>
+      <h1 id="main-title">Every Plate Tells a Story. Enjoy Jollof, Egusi, Pounded Yam & More</h1>
+      <p class="lead">Mom's Kitchen brings the true taste of home to your table. Slow-cooked stews, fragrant spices and traditional sides — handcrafted by our family chefs. Dine-in, takeaway or reserve a table for a memorable meal.</p>
+      <div class="hero-ctas">
+        <button class="cta pulse" id="cta-order">Order Now <i class="fa-solid fa-basket-shopping" style="margin-left:8px"></i></button>
+        <button class="cta" id="cta-reserve" style="background:transparent;color:var(--accent);border:2px solid var(--accent)">Reserve Table</button>
+      </div>
+
+      <div style="margin-top:22px;display:flex;gap:12px;align-items:center">
+        <div style="background:white;padding:8px 12px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,0.06)">
+          <i class="fa-solid fa-star" style="color:#f2b01e"></i>
+          <div><strong>4.8</strong> — 1.2k+ reviews</div>
+        </div>
+        <div class="badge">Dine-in Friendly</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+      <div style="width:100%;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.08)">
+        <img src="images/Mix dishes.jpeg" alt="Mixed Nigerian dishes" style="width:100%;height:360px;object-fit:cover;display:block">
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <img src="images/Tasty Nigerian Jollof Rice.jpeg" alt="Jollof rice" style="width:120px;height:80px;object-fit:cover;border-radius:8px;">
+        <img src="images/IMG_9180[1].JPG" alt="Egusi" style="width:120px;height:80px;object-fit:cover;border-radius:8px;">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="menu" class="menu" aria-label="Menu and ordering">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <h2 style="margin:0">Our Menu</h2>
+            <div style="color:var(--muted);font-size:13px">Traditional favourites — handcrafted daily</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="filter" aria-label="Filter menu">
+              <option value="all">All</option>
+              <option value="rice">Rice</option>
+              <option value="swallow">Swallows</option>
+              <option value="soup">Soups & Stews</option>
+              <option value="sides">Sides</option>
+            </select>
+            <input id="search" placeholder="Search dish" style="padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Dishes will be injected by JS -->
+        </div>
+      </div>
+
+      <aside class="sidebar" aria-label="Order cart and reservation">
+        <div class="cart" aria-live="polite">
+          <h3 style="margin:0">Your Order</h3>
+          <div id="cartList">No items yet — add some deliciousness ❤️</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="checkout" id="viewCart">View / Checkout</button>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0">
+        <div>
+          <h4 style="margin:0">Reserve a table</h4>
+          <div style="color:var(--muted);font-size:13px">Quick reservation for up to 8 people</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <input id="r-name" placeholder="Name" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);">
+            <input id="r-phone" placeholder="Phone" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);width: 10%;">
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <input id="r-date" type="date" 
+            style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);">
+            <input id="r-time" type="time" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+          </div>
+          <div style="margin-top:8px">
+            <select id="r-guests" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+              <option value="2">2 people</option>
+              <option value="4">4 people</option>
+              <option value="6">6 people</option>
+              <option value="8">8 people</option>
+            </select>
+          </div>
+          <button class="cta" id="quickReserve" style="margin-top:10px;width:100%">Reserve</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="reviews" class="reviews" aria-label="Customer reviews">
+      <h2>What our customers say</h2>
+      <p style="color:var(--muted);margin-top:6px">Real reviews from happy tummies</p>
+      <div class="cards" style="margin-top:14px">
+        <div class="review">
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong>Amaka — Lagos</strong><div class="stars">★★★★★</div></div>
+          <p style="color:var(--muted);margin-top:8px">"Best jollof in town. The stew reminds me of home — rich and perfectly spiced."</p>
+        </div>
+        <div class="review">
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong>Michael — Abuja</strong><div class="stars">★★★★★</div></div>
+          <p style="color:var(--muted);margin-top:8px">"Came for lunch, stayed for the pounded yam and egusi. Fast service and friendly staff."</p>
+        </div>
+        <div class="review">
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong>Chinwe — Port Harcourt</strong><div class="stars">★★★★☆</div></div>
+          <p style="color:var(--muted);margin-top:8px">"Reservations were smooth, table ready on time. Portions are generous."</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:36px 6%">
+      <h2>Popular Dishes</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px">
+        <div style="background:linear-gradient(180deg,#fff,#fff8f6);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center">
+          <img src="images/Mix dishes.jpeg" style="width:96px;height:72px;object-fit:cover;border-radius:8px">
+          <div>
+            <strong>Jollof Rice</strong>
+            <div style="color:var(--muted);font-size:13px">Smoky, vibrant & perfectly spiced</div>
+          </div>
+        </div>
+        <div style="background:linear-gradient(180deg,#fff,#fff8f6);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center">
+          <img src="images/IMG_9180[1].JPG" style="width:96px;height:72px;object-fit:cover;border-radius:8px">
+          <div>
+            <strong>Egusi Soup</strong>
+            <div style="color:var(--muted);font-size:13px">Creamy melon-seed soup with tender meat</div>
+          </div>
+        </div>
+        <div style="background:linear-gradient(180deg,#fff,#fff8f6);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center">
+          <img src="images/IMG_9181[1].JPG" style="width:96px;height:72px;object-fit:cover;border-radius:8px">
+          <div>
+            <strong>Pounded Yam</strong>
+            <div style="color:var(--muted);font-size:13px">Smooth, stretchy & perfect for soups</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>Mom's Kitchen</strong>
+      <div style="color:var(--muted);font-size:13px">Open daily 10:00am — 22:00pm | 123 Gold and Best Rayfield Rd, Jos.</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <a href="#" style="text-decoration:none;color:palevioletred;"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" style="text-decoration:none;color:blue;"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#" style="text-decoration:none;color:green;"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+  <!-- Reservation / Checkout Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="panel" id="modalPanel"></div>
+  </div>
+
+  <script>
+    // Sample menu data — replace with your real images/prices
+    const menu = [
+      { id:1, name:'Jollof Rice (Regular)', price:10500, category:'rice', img:'images/IMG_9182[1].JPG'},
+      { id:2, name:'Party Jollof (Large)', price:15000, category:'rice', img:'images/IMG_9183[1].JPG'},
+      { id:3, name:'Egusi Soup & Pounded Yam', price:12800, category:'swallow', img:'images/IMG_9181[1].JPG'},
+      { id:4, name:'Efo Riro & Rice', price:11000, category:'soup', img:'images/IMG_9184[1].JPG'},
+      { id:5, name:'Pepper Soup (Fish)', price:15500, category:'soup', img:'images/IMG_9190[1].JPG'},
+      { id:6, name:'Fried Plantain (Dodo)', price:14000, category:'sides', img:'images/IMG_9192[1].JPG'},
+      { id:7, name:'Suya (Beef Skewers)', price:12000, category:'sides', img:'images/IMG_9194[1].JPG'},
+      { id:8, name:'White Rice & Stew (Regular)', price:10500, category:'rice', img:'images/IMG_9196[1].JPG'}
+    ];
+
+    // cart stored in localStorage for persistence
+    let cart = JSON.parse(localStorage.getItem('ok_cart')||'{}');
+
+    const menuGrid = document.getElementById('menuGrid');
+    const cartList = document.getElementById('cartList');
+    const filter = document.getElementById('filter');
+    const search = document.getElementById('search');
+
+    function renderMenu(items){
+      menuGrid.innerHTML='';
+      items.forEach(d=>{
+        const div = document.createElement('div'); div.className='dish';
+        div.innerHTML = `
+          <img src="${d.img}" alt="${d.name}">
+          <h3>${d.name}</h3>
+          <div class="meta"><div style="color:var(--muted);font-size:13px">${d.category}</div><div class="price">₦${d.price.toLocaleString()}</div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+            <button class="add-btn" data-id="${d.id}">Add</button>
+            <button class="" style="background:transparent;border:none;color:var(--muted);cursor:pointer">Details <i class="fa-solid fa-angle-right"></i></button>
+          </div>
+        `;
+        menuGrid.appendChild(div);
+      })
+      // attach listeners
+      document.querySelectorAll('.add-btn').forEach(btn=>btn.addEventListener('click',e=>{
+        const id = e.currentTarget.dataset.id; addToCart(Number(id));
+      }));
+    }
+
+    function addToCart(id){
+      const item = menu.find(m=>m.id===id);
+      if(!item) return;
+      cart[id] = cart[id] ? {...cart[id], qty: cart[id].qty+1} : { ...item, qty:1 };
+      localStorage.setItem('ok_cart', JSON.stringify(cart));
+      renderCart();
+      flashMessage(`${item.name} added to cart`);
+    }
+
+    function renderCart(){
+      const keys = Object.keys(cart);
+      if(keys.length===0){ cartList.innerHTML='No items yet — add some deliciousness ❤️'; return }
+      cartList.innerHTML='';
+      keys.forEach(k=>{
+        const it = cart[k];
+        const el = document.createElement('div'); el.className='cart-item';
+        el.innerHTML = `<img src="${it.img}" alt="${it.name}"><div style="flex:1"><strong>${it.name}</strong><div style="color:var(--muted);font-size:13px">₦${it.price.toLocaleString()}</div></div>
+        <div class="qty"><button data-action="dec" data-id="${it.id}">-</button><div>${it.qty}</div><button data-action="inc" data-id="${it.id}">+</button></div>`;
+        cartList.appendChild(el);
+      });
+      // attach qty listeners
+      cartList.querySelectorAll('button[data-action]').forEach(b=>b.addEventListener('click',e=>{
+        const id = e.currentTarget.dataset.id; const action = e.currentTarget.dataset.action;
+        if(action==='inc') cart[id].qty++;
+        if(action==='dec') { cart[id].qty--; if(cart[id].qty<=0) delete cart[id]; }
+        localStorage.setItem('ok_cart', JSON.stringify(cart)); renderCart();
+      }));
+    }
+
+    // Filtering and searching
+    filter.addEventListener('change',()=>applyFilters());
+    search.addEventListener('input',()=>applyFilters());
+    function applyFilters(){
+      const f = filter.value; const q = search.value.trim().toLowerCase();
+      let items = menu.slice();
+      if(f!=='all') items = items.filter(i=>i.category===f);
+      if(q) items = items.filter(i=>i.name.toLowerCase().includes(q));
+      renderMenu(items);
+    }
+
+    // Quick reservation
+    document.getElementById('quickReserve').addEventListener('click',()=>{
+      const name = document.getElementById('r-name').value.trim();
+      const phone = document.getElementById('r-phone').value.trim();
+      const date = document.getElementById('r-date').value;
+      const time = document.getElementById('r-time').value;
+      const guests = document.getElementById('r-guests').value;
+      if(!name||!phone||!date||!time){ flashMessage('Please fill name, phone, date and time'); return }
+      // In production — send to server. Here we save to localStorage as mock and show confirmation.
+      const reservations = JSON.parse(localStorage.getItem('ok_res')||'[]');
+      reservations.push({id:Date.now(),name,phone,date,time,guests});
+      localStorage.setItem('ok_res', JSON.stringify(reservations));
+      flashMessage('Reservation confirmed — check your phone for details');
+      // clear form
+      document.getElementById('r-name').value='';document.getElementById('r-phone').value='';document.getElementById('r-date').value='';document.getElementById('r-time').value='';
+    });
+
+    // modal management
+    const modal = document.getElementById('modal'); const modalPanel = document.getElementById('modalPanel');
+    function openModal(html){ modalPanel.innerHTML = html; modal.style.display='flex'; }
+    function closeModal(){ modal.style.display='none'; modalPanel.innerHTML=''; }
+    modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+
+    document.getElementById('viewCart').addEventListener('click',()=>{
+      const keys = Object.keys(cart);
+      if(keys.length===0){ flashMessage('Your cart is empty. Add a dish to continue'); return }
+      let subtotal = 0;
+      let html = '<h3>Your Order</h3><div style="max-height:320px;overflow:auto;margin-top:8px">';
+      keys.forEach(k=>{ const it = cart[k]; subtotal += it.qty*it.price; html += `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.04)"><div><strong>${it.name}</strong><div style="color:var(--muted);font-size:13px">${it.qty} × ₦${it.price.toLocaleString()}</div></div><div><strong>₦${(it.qty*it.price).toLocaleString()}</strong></div></div>` });
+      html += '</div>';
+      html += `<div style="margin-top:12px"><strong>Subtotal: ₦${subtotal.toLocaleString()}</strong></div>`;
+      html += `<div style="display:flex;gap:8px;margin-top:12px"><button onclick="confirmCheckout()" class="cta">Confirm & Pay</button><button onclick="closeModal()" style="background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:8px">Close</button></div>`;
+      openModal(html);
+    });
+
+    window.confirmCheckout = function(){
+      // Mock confirmation — in production integrate payment gateway
+      const order = { id: Date.now(), items: cart, total: Object.values(cart).reduce((s,i)=>s+i.qty*i.price,0) };
+      const history = JSON.parse(localStorage.getItem('ok_orders')||'[]'); history.push(order); localStorage.setItem('ok_orders', JSON.stringify(history));
+      cart = {}; localStorage.removeItem('ok_cart'); renderCart(); closeModal(); flashMessage('Order placed! We will call to confirm delivery/pickup.');
+    }
+
+    // small flash message
+    function flashMessage(msg){
+      const el = document.createElement('div'); el.textContent=msg; el.style.position='fixed'; el.style.bottom='22px'; el.style.left='50%'; el.style.transform='translateX(-50%)'; el.style.background='rgba(20,20,20,0.95)'; el.style.color='white'; el.style.padding='10px 14px'; el.style.borderRadius='10px'; el.style.zIndex=9999; document.body.appendChild(el);
+      setTimeout(()=>{ el.style.transition='opacity 300ms'; el.style.opacity=0; setTimeout(()=>el.remove(),300) },2200);
+    }
+
+    // initial render
+    renderMenu(menu);
+    renderCart();
+
+    // hero ctas
+    document.getElementById('cta-order').addEventListener('click',()=>document.getElementById('orderNow').click());
+    document.getElementById('orderNow').addEventListener('click',()=>{
+      // jump to menu and highlight
+      window.location.hash='menu'; const firstBtn = document.querySelector('.add-btn'); if(firstBtn) firstBtn.classList.add('pulse'); setTimeout(()=>firstBtn?.classList.remove('pulse'),1200);
+    });
+
+    // Reserve modal
+    document.getElementById('reserveNow').addEventListener('click',()=>{
+      openModal(`<h3>Reserve a table</h3><p style="color:var(--muted)">Fill details and we'll confirm by phone</p><div style="margin-top:10px;display:grid;gap:8px"><input id=\"m-name\" placeholder=\"Your name\"><input id=\"m-phone\" placeholder=\"Phone\"><div style=\"display:flex;gap:8px\"><input id=\"m-date\" type=\"date\"><input id=\"m-time\" type=\"time\"></div><select id=\"m-guests\"><option>2 people</option><option>4 people</option><option>6 people</option></select><div style=\"display:flex;gap:8px;margin-top:8px\"><button class=\"cta\" onclick=\"submitModalReserve()\">Reserve</button><button onclick=\"closeModal()\" style=\"background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:8px\">Close</button></div></div>`);
+    });
+
+    window.submitModalReserve = function(){
+      const name = document.getElementById('m-name').value.trim(); const phone = document.getElementById('m-phone').value.trim(); const date = document.getElementById('m-date').value; const time = document.getElementById('m-time').value; const guests = document.getElementById('m-guests').value;
+      if(!name||!phone||!date||!time){ flashMessage('Please complete the form'); return }
+      const reservations = JSON.parse(localStorage.getItem('ok_res')||'[]'); reservations.push({id:Date.now(),name,phone,date,time,guests}); localStorage.setItem('ok_res', JSON.stringify(reservations)); closeModal(); flashMessage('Reservation created — we will confirm via call.');
+    }
+
+    // small accessibility: close modal with ESC
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+    // helpful: demo populate for faster testing — only if empty
+    if(!localStorage.getItem('ok_demo')){ localStorage.setItem('ok_demo','1'); const demoCart = {}; demoCart[1] = {...menu[0], qty:1}; localStorage.setItem('ok_cart', JSON.stringify(demoCart)); cart = JSON.parse(localStorage.getItem('ok_cart')||'{}'); renderCart(); }
+
+  </script>
+</body>
+</html>
